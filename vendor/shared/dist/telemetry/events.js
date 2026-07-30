@@ -1,0 +1,84 @@
+function asEventDimension(value) {
+    return value;
+}
+export function trackInstallStarted(client) {
+    client.track("install.started", {});
+}
+export function trackInstallCompleted(client, dims) {
+    client.track("install.completed", {
+        adapter_type: asEventDimension(dims.adapterType),
+    });
+}
+export function trackCompanyImported(client, dims) {
+    const ref = dims.isPrivate ? client.hashPrivateRef(dims.sourceRef) : dims.sourceRef;
+    client.track("company.imported", {
+        source_type: asEventDimension(dims.sourceType),
+        source_ref: ref,
+        source_ref_hashed: dims.isPrivate,
+    });
+}
+export function trackProjectCreated(client) {
+    client.track("project.created", {});
+}
+export function trackRoutineCreated(client) {
+    client.track("routine.created", {});
+}
+export function trackRoutineRun(client, dims) {
+    client.track("routine.run", {
+        source: asEventDimension(dims.source),
+        status: asEventDimension(dims.status),
+    });
+}
+export function trackGoalCreated(client, dims) {
+    client.track("goal.created", {
+        goal_level: dims?.goalLevel ? asEventDimension(dims.goalLevel) : "other",
+    });
+}
+export function trackAgentCreated(client, dims) {
+    client.track("agent.created", {
+        agent_role: asEventDimension(dims.agentRole),
+        agent_id: dims.agentId,
+    });
+}
+export function trackSkillImported(client, dims) {
+    client.track("skill.imported", {
+        source_type: asEventDimension(dims.sourceType),
+        ...(dims.skillRef ? { skill_ref: dims.skillRef } : {}),
+    });
+}
+export function trackAgentFirstHeartbeat(client, dims) {
+    client.track("agent.first_heartbeat", {
+        agent_role: asEventDimension(dims.agentRole),
+        agent_id: dims.agentId,
+    });
+}
+export function trackAgentTaskCompleted(client, dims) {
+    client.track("agent.task_completed", {
+        agent_role: asEventDimension(dims.agentRole),
+        agent_id: dims.agentId,
+        adapter_type: asEventDimension(dims.adapterType),
+        ...(dims.model ? { model: dims.model } : {}),
+    });
+}
+export function trackErrorHandlerCrash(client, dims) {
+    client.track("error.handler_crash", { error_code: dims.errorCode });
+}
+export function trackInteractionResolved(client, dims) {
+    client.track("interaction.resolved", {
+        interaction_kind: asEventDimension(dims.interactionKind),
+        status: asEventDimension(dims.status),
+        resolved_by_kind: asEventDimension(dims.resolvedByKind),
+        ...(dims.resolutionReason ? { resolution_reason: asEventDimension(dims.resolutionReason) } : {}),
+        ...(dims.createdByKind ? { created_by_kind: asEventDimension(dims.createdByKind) } : {}),
+        ...(dims.creatorAgentRole ? { creator_agent_role: asEventDimension(dims.creatorAgentRole) } : {}),
+        ...(dims.continuationPolicy ? { continuation_policy: asEventDimension(dims.continuationPolicy) } : {}),
+        ...(dims.targetType ? { target_type: asEventDimension(dims.targetType) } : {}),
+        ...(dims.optionCount === undefined ? {} : { option_count: dims.optionCount }),
+        ...(dims.selectedOptionCount === undefined ? {} : { selected_option_count: dims.selectedOptionCount }),
+        ...(dims.questionCount === undefined ? {} : { question_count: dims.questionCount }),
+        ...(dims.answeredQuestionCount === undefined ? {} : { answered_question_count: dims.answeredQuestionCount }),
+        ...(dims.createdTaskCount === undefined ? {} : { created_task_count: dims.createdTaskCount }),
+        ...(dims.skippedTaskCount === undefined ? {} : { skipped_task_count: dims.skippedTaskCount }),
+    });
+}
+//# sourceMappingURL=events.js.map

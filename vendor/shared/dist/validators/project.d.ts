@@ -1,0 +1,2042 @@
+import { z } from "zod";
+export declare const projectExecutionWorkspacePolicySchema: z.ZodObject<{
+    enabled: z.ZodBoolean;
+    defaultMode: z.ZodOptional<z.ZodEnum<["shared_workspace", "isolated_workspace", "operator_branch", "adapter_default"]>>;
+    allowIssueOverride: z.ZodOptional<z.ZodBoolean>;
+    defaultProjectWorkspaceId: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    environmentId: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    workspaceStrategy: z.ZodNullable<z.ZodOptional<z.ZodObject<{
+        type: z.ZodOptional<z.ZodEnum<["project_primary", "git_worktree", "adapter_managed", "cloud_sandbox"]>>;
+        baseRef: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        branchTemplate: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        worktreeParentDir: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        provisionCommand: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        teardownCommand: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    }, "strict", z.ZodTypeAny, {
+        type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+        baseRef?: string | null | undefined;
+        branchTemplate?: string | null | undefined;
+        worktreeParentDir?: string | null | undefined;
+        provisionCommand?: string | null | undefined;
+        teardownCommand?: string | null | undefined;
+    }, {
+        type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+        baseRef?: string | null | undefined;
+        branchTemplate?: string | null | undefined;
+        worktreeParentDir?: string | null | undefined;
+        provisionCommand?: string | null | undefined;
+        teardownCommand?: string | null | undefined;
+    }>>>;
+    workspaceRuntime: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+    branchPolicy: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+    pullRequestPolicy: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+    runtimePolicy: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+    cleanupPolicy: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+    authorizationPolicy: z.ZodNullable<z.ZodOptional<z.ZodObject<{
+        trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+        reviewPreset: z.ZodOptional<z.ZodObject<{
+            id: z.ZodLiteral<"low_trust_review">;
+            version: z.ZodLiteral<1>;
+            rawOutputDisposition: z.ZodLiteral<"quarantine">;
+        }, "strict", z.ZodTypeAny, {
+            id: "low_trust_review";
+            version: 1;
+            rawOutputDisposition: "quarantine";
+        }, {
+            id: "low_trust_review";
+            version: 1;
+            rawOutputDisposition: "quarantine";
+        }>>;
+        trustBoundary: z.ZodOptional<z.ZodObject<{
+            mode: z.ZodLiteral<"low_trust_review">;
+            companyId: z.ZodOptional<z.ZodString>;
+            projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            rootIssueId: z.ZodOptional<z.ZodString>;
+            issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                type: z.ZodLiteral<"issue">;
+                issueId: z.ZodString;
+            }, "strict", z.ZodTypeAny, {
+                type: "issue";
+                issueId: string;
+            }, {
+                type: "issue";
+                issueId: string;
+            }>>;
+        }, "strict", z.ZodTypeAny, {
+            mode: "low_trust_review";
+            companyId?: string | undefined;
+            projectIds?: string[] | undefined;
+            issueIds?: string[] | undefined;
+            rootIssueId?: string | undefined;
+            allowedAgentIds?: string[] | undefined;
+            allowedSecretBindingIds?: string[] | undefined;
+            allowedToolClasses?: string[] | undefined;
+            outputPromotionTarget?: {
+                type: "issue";
+                issueId: string;
+            } | undefined;
+        }, {
+            mode: "low_trust_review";
+            companyId?: string | undefined;
+            projectIds?: string[] | undefined;
+            issueIds?: string[] | undefined;
+            rootIssueId?: string | undefined;
+            allowedAgentIds?: string[] | undefined;
+            allowedSecretBindingIds?: string[] | undefined;
+            allowedToolClasses?: string[] | undefined;
+            outputPromotionTarget?: {
+                type: "issue";
+                issueId: string;
+            } | undefined;
+        }>>;
+    }, "strip", z.ZodUnknown, z.objectOutputType<{
+        trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+        reviewPreset: z.ZodOptional<z.ZodObject<{
+            id: z.ZodLiteral<"low_trust_review">;
+            version: z.ZodLiteral<1>;
+            rawOutputDisposition: z.ZodLiteral<"quarantine">;
+        }, "strict", z.ZodTypeAny, {
+            id: "low_trust_review";
+            version: 1;
+            rawOutputDisposition: "quarantine";
+        }, {
+            id: "low_trust_review";
+            version: 1;
+            rawOutputDisposition: "quarantine";
+        }>>;
+        trustBoundary: z.ZodOptional<z.ZodObject<{
+            mode: z.ZodLiteral<"low_trust_review">;
+            companyId: z.ZodOptional<z.ZodString>;
+            projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            rootIssueId: z.ZodOptional<z.ZodString>;
+            issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                type: z.ZodLiteral<"issue">;
+                issueId: z.ZodString;
+            }, "strict", z.ZodTypeAny, {
+                type: "issue";
+                issueId: string;
+            }, {
+                type: "issue";
+                issueId: string;
+            }>>;
+        }, "strict", z.ZodTypeAny, {
+            mode: "low_trust_review";
+            companyId?: string | undefined;
+            projectIds?: string[] | undefined;
+            issueIds?: string[] | undefined;
+            rootIssueId?: string | undefined;
+            allowedAgentIds?: string[] | undefined;
+            allowedSecretBindingIds?: string[] | undefined;
+            allowedToolClasses?: string[] | undefined;
+            outputPromotionTarget?: {
+                type: "issue";
+                issueId: string;
+            } | undefined;
+        }, {
+            mode: "low_trust_review";
+            companyId?: string | undefined;
+            projectIds?: string[] | undefined;
+            issueIds?: string[] | undefined;
+            rootIssueId?: string | undefined;
+            allowedAgentIds?: string[] | undefined;
+            allowedSecretBindingIds?: string[] | undefined;
+            allowedToolClasses?: string[] | undefined;
+            outputPromotionTarget?: {
+                type: "issue";
+                issueId: string;
+            } | undefined;
+        }>>;
+    }, z.ZodUnknown, "strip">, z.objectInputType<{
+        trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+        reviewPreset: z.ZodOptional<z.ZodObject<{
+            id: z.ZodLiteral<"low_trust_review">;
+            version: z.ZodLiteral<1>;
+            rawOutputDisposition: z.ZodLiteral<"quarantine">;
+        }, "strict", z.ZodTypeAny, {
+            id: "low_trust_review";
+            version: 1;
+            rawOutputDisposition: "quarantine";
+        }, {
+            id: "low_trust_review";
+            version: 1;
+            rawOutputDisposition: "quarantine";
+        }>>;
+        trustBoundary: z.ZodOptional<z.ZodObject<{
+            mode: z.ZodLiteral<"low_trust_review">;
+            companyId: z.ZodOptional<z.ZodString>;
+            projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            rootIssueId: z.ZodOptional<z.ZodString>;
+            issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                type: z.ZodLiteral<"issue">;
+                issueId: z.ZodString;
+            }, "strict", z.ZodTypeAny, {
+                type: "issue";
+                issueId: string;
+            }, {
+                type: "issue";
+                issueId: string;
+            }>>;
+        }, "strict", z.ZodTypeAny, {
+            mode: "low_trust_review";
+            companyId?: string | undefined;
+            projectIds?: string[] | undefined;
+            issueIds?: string[] | undefined;
+            rootIssueId?: string | undefined;
+            allowedAgentIds?: string[] | undefined;
+            allowedSecretBindingIds?: string[] | undefined;
+            allowedToolClasses?: string[] | undefined;
+            outputPromotionTarget?: {
+                type: "issue";
+                issueId: string;
+            } | undefined;
+        }, {
+            mode: "low_trust_review";
+            companyId?: string | undefined;
+            projectIds?: string[] | undefined;
+            issueIds?: string[] | undefined;
+            rootIssueId?: string | undefined;
+            allowedAgentIds?: string[] | undefined;
+            allowedSecretBindingIds?: string[] | undefined;
+            allowedToolClasses?: string[] | undefined;
+            outputPromotionTarget?: {
+                type: "issue";
+                issueId: string;
+            } | undefined;
+        }>>;
+    }, z.ZodUnknown, "strip">>>>;
+}, "strict", z.ZodTypeAny, {
+    enabled: boolean;
+    environmentId?: string | null | undefined;
+    workspaceStrategy?: {
+        type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+        baseRef?: string | null | undefined;
+        branchTemplate?: string | null | undefined;
+        worktreeParentDir?: string | null | undefined;
+        provisionCommand?: string | null | undefined;
+        teardownCommand?: string | null | undefined;
+    } | null | undefined;
+    workspaceRuntime?: Record<string, unknown> | null | undefined;
+    authorizationPolicy?: z.objectOutputType<{
+        trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+        reviewPreset: z.ZodOptional<z.ZodObject<{
+            id: z.ZodLiteral<"low_trust_review">;
+            version: z.ZodLiteral<1>;
+            rawOutputDisposition: z.ZodLiteral<"quarantine">;
+        }, "strict", z.ZodTypeAny, {
+            id: "low_trust_review";
+            version: 1;
+            rawOutputDisposition: "quarantine";
+        }, {
+            id: "low_trust_review";
+            version: 1;
+            rawOutputDisposition: "quarantine";
+        }>>;
+        trustBoundary: z.ZodOptional<z.ZodObject<{
+            mode: z.ZodLiteral<"low_trust_review">;
+            companyId: z.ZodOptional<z.ZodString>;
+            projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            rootIssueId: z.ZodOptional<z.ZodString>;
+            issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                type: z.ZodLiteral<"issue">;
+                issueId: z.ZodString;
+            }, "strict", z.ZodTypeAny, {
+                type: "issue";
+                issueId: string;
+            }, {
+                type: "issue";
+                issueId: string;
+            }>>;
+        }, "strict", z.ZodTypeAny, {
+            mode: "low_trust_review";
+            companyId?: string | undefined;
+            projectIds?: string[] | undefined;
+            issueIds?: string[] | undefined;
+            rootIssueId?: string | undefined;
+            allowedAgentIds?: string[] | undefined;
+            allowedSecretBindingIds?: string[] | undefined;
+            allowedToolClasses?: string[] | undefined;
+            outputPromotionTarget?: {
+                type: "issue";
+                issueId: string;
+            } | undefined;
+        }, {
+            mode: "low_trust_review";
+            companyId?: string | undefined;
+            projectIds?: string[] | undefined;
+            issueIds?: string[] | undefined;
+            rootIssueId?: string | undefined;
+            allowedAgentIds?: string[] | undefined;
+            allowedSecretBindingIds?: string[] | undefined;
+            allowedToolClasses?: string[] | undefined;
+            outputPromotionTarget?: {
+                type: "issue";
+                issueId: string;
+            } | undefined;
+        }>>;
+    }, z.ZodUnknown, "strip"> | null | undefined;
+    defaultMode?: "shared_workspace" | "isolated_workspace" | "operator_branch" | "adapter_default" | undefined;
+    allowIssueOverride?: boolean | undefined;
+    defaultProjectWorkspaceId?: string | null | undefined;
+    branchPolicy?: Record<string, unknown> | null | undefined;
+    pullRequestPolicy?: Record<string, unknown> | null | undefined;
+    runtimePolicy?: Record<string, unknown> | null | undefined;
+    cleanupPolicy?: Record<string, unknown> | null | undefined;
+}, {
+    enabled: boolean;
+    environmentId?: string | null | undefined;
+    workspaceStrategy?: {
+        type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+        baseRef?: string | null | undefined;
+        branchTemplate?: string | null | undefined;
+        worktreeParentDir?: string | null | undefined;
+        provisionCommand?: string | null | undefined;
+        teardownCommand?: string | null | undefined;
+    } | null | undefined;
+    workspaceRuntime?: Record<string, unknown> | null | undefined;
+    authorizationPolicy?: z.objectInputType<{
+        trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+        reviewPreset: z.ZodOptional<z.ZodObject<{
+            id: z.ZodLiteral<"low_trust_review">;
+            version: z.ZodLiteral<1>;
+            rawOutputDisposition: z.ZodLiteral<"quarantine">;
+        }, "strict", z.ZodTypeAny, {
+            id: "low_trust_review";
+            version: 1;
+            rawOutputDisposition: "quarantine";
+        }, {
+            id: "low_trust_review";
+            version: 1;
+            rawOutputDisposition: "quarantine";
+        }>>;
+        trustBoundary: z.ZodOptional<z.ZodObject<{
+            mode: z.ZodLiteral<"low_trust_review">;
+            companyId: z.ZodOptional<z.ZodString>;
+            projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            rootIssueId: z.ZodOptional<z.ZodString>;
+            issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+            outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                type: z.ZodLiteral<"issue">;
+                issueId: z.ZodString;
+            }, "strict", z.ZodTypeAny, {
+                type: "issue";
+                issueId: string;
+            }, {
+                type: "issue";
+                issueId: string;
+            }>>;
+        }, "strict", z.ZodTypeAny, {
+            mode: "low_trust_review";
+            companyId?: string | undefined;
+            projectIds?: string[] | undefined;
+            issueIds?: string[] | undefined;
+            rootIssueId?: string | undefined;
+            allowedAgentIds?: string[] | undefined;
+            allowedSecretBindingIds?: string[] | undefined;
+            allowedToolClasses?: string[] | undefined;
+            outputPromotionTarget?: {
+                type: "issue";
+                issueId: string;
+            } | undefined;
+        }, {
+            mode: "low_trust_review";
+            companyId?: string | undefined;
+            projectIds?: string[] | undefined;
+            issueIds?: string[] | undefined;
+            rootIssueId?: string | undefined;
+            allowedAgentIds?: string[] | undefined;
+            allowedSecretBindingIds?: string[] | undefined;
+            allowedToolClasses?: string[] | undefined;
+            outputPromotionTarget?: {
+                type: "issue";
+                issueId: string;
+            } | undefined;
+        }>>;
+    }, z.ZodUnknown, "strip"> | null | undefined;
+    defaultMode?: "shared_workspace" | "isolated_workspace" | "operator_branch" | "adapter_default" | undefined;
+    allowIssueOverride?: boolean | undefined;
+    defaultProjectWorkspaceId?: string | null | undefined;
+    branchPolicy?: Record<string, unknown> | null | undefined;
+    pullRequestPolicy?: Record<string, unknown> | null | undefined;
+    runtimePolicy?: Record<string, unknown> | null | undefined;
+    cleanupPolicy?: Record<string, unknown> | null | undefined;
+}>;
+export declare const projectWorkspaceRuntimeConfigSchema: z.ZodObject<{
+    workspaceRuntime: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+    desiredState: z.ZodNullable<z.ZodOptional<z.ZodEnum<["running", "stopped", "manual"]>>>;
+    serviceStates: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodEnum<["running", "stopped", "manual"]>>>>;
+}, "strict", z.ZodTypeAny, {
+    workspaceRuntime?: Record<string, unknown> | null | undefined;
+    desiredState?: "running" | "manual" | "stopped" | null | undefined;
+    serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+}, {
+    workspaceRuntime?: Record<string, unknown> | null | undefined;
+    desiredState?: "running" | "manual" | "stopped" | null | undefined;
+    serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+}>;
+export declare const createProjectWorkspaceSchema: z.ZodEffects<z.ZodObject<{
+    isPrimary: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    name: z.ZodOptional<z.ZodString>;
+    sourceType: z.ZodOptional<z.ZodEnum<["local_path", "git_repo", "remote_managed", "non_git_path"]>>;
+    cwd: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    repoUrl: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    repoRef: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    defaultRef: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    visibility: z.ZodOptional<z.ZodEnum<["default", "advanced"]>>;
+    setupCommand: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    cleanupCommand: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    remoteProvider: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    remoteWorkspaceRef: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    sharedWorkspaceKey: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    metadata: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+    runtimeConfig: z.ZodNullable<z.ZodOptional<z.ZodObject<{
+        workspaceRuntime: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+        desiredState: z.ZodNullable<z.ZodOptional<z.ZodEnum<["running", "stopped", "manual"]>>>;
+        serviceStates: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodEnum<["running", "stopped", "manual"]>>>>;
+    }, "strict", z.ZodTypeAny, {
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        desiredState?: "running" | "manual" | "stopped" | null | undefined;
+        serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+    }, {
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        desiredState?: "running" | "manual" | "stopped" | null | undefined;
+        serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+    }>>>;
+}, "strip", z.ZodTypeAny, {
+    isPrimary: boolean;
+    cwd?: string | null | undefined;
+    name?: string | undefined;
+    metadata?: Record<string, unknown> | null | undefined;
+    runtimeConfig?: {
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        desiredState?: "running" | "manual" | "stopped" | null | undefined;
+        serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+    } | null | undefined;
+    cleanupCommand?: string | null | undefined;
+    repoUrl?: string | null | undefined;
+    sourceType?: "local_path" | "git_repo" | "remote_managed" | "non_git_path" | undefined;
+    repoRef?: string | null | undefined;
+    defaultRef?: string | null | undefined;
+    visibility?: "default" | "advanced" | undefined;
+    setupCommand?: string | null | undefined;
+    remoteWorkspaceRef?: string | null | undefined;
+    remoteProvider?: string | null | undefined;
+    sharedWorkspaceKey?: string | null | undefined;
+}, {
+    cwd?: string | null | undefined;
+    name?: string | undefined;
+    metadata?: Record<string, unknown> | null | undefined;
+    runtimeConfig?: {
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        desiredState?: "running" | "manual" | "stopped" | null | undefined;
+        serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+    } | null | undefined;
+    cleanupCommand?: string | null | undefined;
+    repoUrl?: string | null | undefined;
+    sourceType?: "local_path" | "git_repo" | "remote_managed" | "non_git_path" | undefined;
+    repoRef?: string | null | undefined;
+    defaultRef?: string | null | undefined;
+    visibility?: "default" | "advanced" | undefined;
+    setupCommand?: string | null | undefined;
+    isPrimary?: boolean | undefined;
+    remoteWorkspaceRef?: string | null | undefined;
+    remoteProvider?: string | null | undefined;
+    sharedWorkspaceKey?: string | null | undefined;
+}>, {
+    isPrimary: boolean;
+    cwd?: string | null | undefined;
+    name?: string | undefined;
+    metadata?: Record<string, unknown> | null | undefined;
+    runtimeConfig?: {
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        desiredState?: "running" | "manual" | "stopped" | null | undefined;
+        serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+    } | null | undefined;
+    cleanupCommand?: string | null | undefined;
+    repoUrl?: string | null | undefined;
+    sourceType?: "local_path" | "git_repo" | "remote_managed" | "non_git_path" | undefined;
+    repoRef?: string | null | undefined;
+    defaultRef?: string | null | undefined;
+    visibility?: "default" | "advanced" | undefined;
+    setupCommand?: string | null | undefined;
+    remoteWorkspaceRef?: string | null | undefined;
+    remoteProvider?: string | null | undefined;
+    sharedWorkspaceKey?: string | null | undefined;
+}, {
+    cwd?: string | null | undefined;
+    name?: string | undefined;
+    metadata?: Record<string, unknown> | null | undefined;
+    runtimeConfig?: {
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        desiredState?: "running" | "manual" | "stopped" | null | undefined;
+        serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+    } | null | undefined;
+    cleanupCommand?: string | null | undefined;
+    repoUrl?: string | null | undefined;
+    sourceType?: "local_path" | "git_repo" | "remote_managed" | "non_git_path" | undefined;
+    repoRef?: string | null | undefined;
+    defaultRef?: string | null | undefined;
+    visibility?: "default" | "advanced" | undefined;
+    setupCommand?: string | null | undefined;
+    isPrimary?: boolean | undefined;
+    remoteWorkspaceRef?: string | null | undefined;
+    remoteProvider?: string | null | undefined;
+    sharedWorkspaceKey?: string | null | undefined;
+}>;
+export type CreateProjectWorkspace = z.infer<typeof createProjectWorkspaceSchema>;
+export declare const updateProjectWorkspaceSchema: z.ZodObject<{
+    isPrimary: z.ZodOptional<z.ZodOptional<z.ZodBoolean>>;
+    name: z.ZodOptional<z.ZodOptional<z.ZodString>>;
+    sourceType: z.ZodOptional<z.ZodOptional<z.ZodEnum<["local_path", "git_repo", "remote_managed", "non_git_path"]>>>;
+    cwd: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+    repoUrl: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+    repoRef: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+    defaultRef: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+    visibility: z.ZodOptional<z.ZodOptional<z.ZodEnum<["default", "advanced"]>>>;
+    setupCommand: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+    cleanupCommand: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+    remoteProvider: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+    remoteWorkspaceRef: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+    sharedWorkspaceKey: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+    metadata: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>>;
+    runtimeConfig: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodObject<{
+        workspaceRuntime: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+        desiredState: z.ZodNullable<z.ZodOptional<z.ZodEnum<["running", "stopped", "manual"]>>>;
+        serviceStates: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodEnum<["running", "stopped", "manual"]>>>>;
+    }, "strict", z.ZodTypeAny, {
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        desiredState?: "running" | "manual" | "stopped" | null | undefined;
+        serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+    }, {
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        desiredState?: "running" | "manual" | "stopped" | null | undefined;
+        serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+    }>>>>;
+}, "strip", z.ZodTypeAny, {
+    cwd?: string | null | undefined;
+    name?: string | undefined;
+    metadata?: Record<string, unknown> | null | undefined;
+    runtimeConfig?: {
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        desiredState?: "running" | "manual" | "stopped" | null | undefined;
+        serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+    } | null | undefined;
+    cleanupCommand?: string | null | undefined;
+    repoUrl?: string | null | undefined;
+    sourceType?: "local_path" | "git_repo" | "remote_managed" | "non_git_path" | undefined;
+    repoRef?: string | null | undefined;
+    defaultRef?: string | null | undefined;
+    visibility?: "default" | "advanced" | undefined;
+    setupCommand?: string | null | undefined;
+    isPrimary?: boolean | undefined;
+    remoteWorkspaceRef?: string | null | undefined;
+    remoteProvider?: string | null | undefined;
+    sharedWorkspaceKey?: string | null | undefined;
+}, {
+    cwd?: string | null | undefined;
+    name?: string | undefined;
+    metadata?: Record<string, unknown> | null | undefined;
+    runtimeConfig?: {
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        desiredState?: "running" | "manual" | "stopped" | null | undefined;
+        serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+    } | null | undefined;
+    cleanupCommand?: string | null | undefined;
+    repoUrl?: string | null | undefined;
+    sourceType?: "local_path" | "git_repo" | "remote_managed" | "non_git_path" | undefined;
+    repoRef?: string | null | undefined;
+    defaultRef?: string | null | undefined;
+    visibility?: "default" | "advanced" | undefined;
+    setupCommand?: string | null | undefined;
+    isPrimary?: boolean | undefined;
+    remoteWorkspaceRef?: string | null | undefined;
+    remoteProvider?: string | null | undefined;
+    sharedWorkspaceKey?: string | null | undefined;
+}>;
+export type UpdateProjectWorkspace = z.infer<typeof updateProjectWorkspaceSchema>;
+export declare const createProjectSchema: z.ZodObject<{
+    workspace: z.ZodOptional<z.ZodEffects<z.ZodObject<{
+        isPrimary: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        name: z.ZodOptional<z.ZodString>;
+        sourceType: z.ZodOptional<z.ZodEnum<["local_path", "git_repo", "remote_managed", "non_git_path"]>>;
+        cwd: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        repoUrl: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        repoRef: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        defaultRef: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        visibility: z.ZodOptional<z.ZodEnum<["default", "advanced"]>>;
+        setupCommand: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        cleanupCommand: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        remoteProvider: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        remoteWorkspaceRef: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        sharedWorkspaceKey: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        metadata: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+        runtimeConfig: z.ZodNullable<z.ZodOptional<z.ZodObject<{
+            workspaceRuntime: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+            desiredState: z.ZodNullable<z.ZodOptional<z.ZodEnum<["running", "stopped", "manual"]>>>;
+            serviceStates: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodEnum<["running", "stopped", "manual"]>>>>;
+        }, "strict", z.ZodTypeAny, {
+            workspaceRuntime?: Record<string, unknown> | null | undefined;
+            desiredState?: "running" | "manual" | "stopped" | null | undefined;
+            serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+        }, {
+            workspaceRuntime?: Record<string, unknown> | null | undefined;
+            desiredState?: "running" | "manual" | "stopped" | null | undefined;
+            serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+        }>>>;
+    }, "strip", z.ZodTypeAny, {
+        isPrimary: boolean;
+        cwd?: string | null | undefined;
+        name?: string | undefined;
+        metadata?: Record<string, unknown> | null | undefined;
+        runtimeConfig?: {
+            workspaceRuntime?: Record<string, unknown> | null | undefined;
+            desiredState?: "running" | "manual" | "stopped" | null | undefined;
+            serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+        } | null | undefined;
+        cleanupCommand?: string | null | undefined;
+        repoUrl?: string | null | undefined;
+        sourceType?: "local_path" | "git_repo" | "remote_managed" | "non_git_path" | undefined;
+        repoRef?: string | null | undefined;
+        defaultRef?: string | null | undefined;
+        visibility?: "default" | "advanced" | undefined;
+        setupCommand?: string | null | undefined;
+        remoteWorkspaceRef?: string | null | undefined;
+        remoteProvider?: string | null | undefined;
+        sharedWorkspaceKey?: string | null | undefined;
+    }, {
+        cwd?: string | null | undefined;
+        name?: string | undefined;
+        metadata?: Record<string, unknown> | null | undefined;
+        runtimeConfig?: {
+            workspaceRuntime?: Record<string, unknown> | null | undefined;
+            desiredState?: "running" | "manual" | "stopped" | null | undefined;
+            serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+        } | null | undefined;
+        cleanupCommand?: string | null | undefined;
+        repoUrl?: string | null | undefined;
+        sourceType?: "local_path" | "git_repo" | "remote_managed" | "non_git_path" | undefined;
+        repoRef?: string | null | undefined;
+        defaultRef?: string | null | undefined;
+        visibility?: "default" | "advanced" | undefined;
+        setupCommand?: string | null | undefined;
+        isPrimary?: boolean | undefined;
+        remoteWorkspaceRef?: string | null | undefined;
+        remoteProvider?: string | null | undefined;
+        sharedWorkspaceKey?: string | null | undefined;
+    }>, {
+        isPrimary: boolean;
+        cwd?: string | null | undefined;
+        name?: string | undefined;
+        metadata?: Record<string, unknown> | null | undefined;
+        runtimeConfig?: {
+            workspaceRuntime?: Record<string, unknown> | null | undefined;
+            desiredState?: "running" | "manual" | "stopped" | null | undefined;
+            serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+        } | null | undefined;
+        cleanupCommand?: string | null | undefined;
+        repoUrl?: string | null | undefined;
+        sourceType?: "local_path" | "git_repo" | "remote_managed" | "non_git_path" | undefined;
+        repoRef?: string | null | undefined;
+        defaultRef?: string | null | undefined;
+        visibility?: "default" | "advanced" | undefined;
+        setupCommand?: string | null | undefined;
+        remoteWorkspaceRef?: string | null | undefined;
+        remoteProvider?: string | null | undefined;
+        sharedWorkspaceKey?: string | null | undefined;
+    }, {
+        cwd?: string | null | undefined;
+        name?: string | undefined;
+        metadata?: Record<string, unknown> | null | undefined;
+        runtimeConfig?: {
+            workspaceRuntime?: Record<string, unknown> | null | undefined;
+            desiredState?: "running" | "manual" | "stopped" | null | undefined;
+            serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+        } | null | undefined;
+        cleanupCommand?: string | null | undefined;
+        repoUrl?: string | null | undefined;
+        sourceType?: "local_path" | "git_repo" | "remote_managed" | "non_git_path" | undefined;
+        repoRef?: string | null | undefined;
+        defaultRef?: string | null | undefined;
+        visibility?: "default" | "advanced" | undefined;
+        setupCommand?: string | null | undefined;
+        isPrimary?: boolean | undefined;
+        remoteWorkspaceRef?: string | null | undefined;
+        remoteProvider?: string | null | undefined;
+        sharedWorkspaceKey?: string | null | undefined;
+    }>>;
+    /** @deprecated Use goalIds instead */
+    goalId: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    goalIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+    name: z.ZodString;
+    description: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    status: z.ZodDefault<z.ZodOptional<z.ZodEnum<["backlog", "planned", "in_progress", "completed", "cancelled"]>>>;
+    leadAgentId: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    targetDate: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    color: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    icon: z.ZodNullable<z.ZodOptional<z.ZodEnum<["folder", "rocket", "code", "terminal", "database", "globe", "package", "boxes", "box", "layers", "briefcase", "compass", "target", "flame", "zap", "star", "bug", "wrench", "hammer", "lightbulb", "sparkles", "shield", "lock", "search", "cog", "brain", "cpu", "git-branch", "file-code", "puzzle", "gem", "atom", "heart", "mail", "message-square", "crown", "radar", "telescope", "hexagon"]>>>;
+    env: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnion<[z.ZodString, z.ZodObject<{
+        type: z.ZodLiteral<"plain">;
+        value: z.ZodString;
+    }, "strip", z.ZodTypeAny, {
+        type: "plain";
+        value: string;
+    }, {
+        type: "plain";
+        value: string;
+    }>, z.ZodObject<{
+        type: z.ZodLiteral<"secret_ref">;
+        secretId: z.ZodString;
+        version: z.ZodOptional<z.ZodUnion<[z.ZodLiteral<"latest">, z.ZodNumber]>>;
+        projectionClass: z.ZodOptional<z.ZodEnum<["unclassified", "class_3_static_lease"]>>;
+        projectionAllowlistKey: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    }, "strip", z.ZodTypeAny, {
+        type: "secret_ref";
+        secretId: string;
+        version?: number | "latest" | undefined;
+        projectionClass?: "unclassified" | "class_3_static_lease" | undefined;
+        projectionAllowlistKey?: string | null | undefined;
+    }, {
+        type: "secret_ref";
+        secretId: string;
+        version?: number | "latest" | undefined;
+        projectionClass?: "unclassified" | "class_3_static_lease" | undefined;
+        projectionAllowlistKey?: string | null | undefined;
+    }>, z.ZodObject<{
+        type: z.ZodLiteral<"user_secret_ref">;
+        key: z.ZodString;
+        version: z.ZodOptional<z.ZodUnion<[z.ZodLiteral<"latest">, z.ZodNumber]>>;
+        required: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        allowMissingOverride: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    }, "strip", z.ZodTypeAny, {
+        key: string;
+        required: boolean;
+        type: "user_secret_ref";
+        allowMissingOverride: boolean;
+        version?: number | "latest" | undefined;
+    }, {
+        key: string;
+        type: "user_secret_ref";
+        required?: boolean | undefined;
+        version?: number | "latest" | undefined;
+        allowMissingOverride?: boolean | undefined;
+    }>]>>>>;
+    executionWorkspacePolicy: z.ZodNullable<z.ZodOptional<z.ZodObject<{
+        enabled: z.ZodBoolean;
+        defaultMode: z.ZodOptional<z.ZodEnum<["shared_workspace", "isolated_workspace", "operator_branch", "adapter_default"]>>;
+        allowIssueOverride: z.ZodOptional<z.ZodBoolean>;
+        defaultProjectWorkspaceId: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        environmentId: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        workspaceStrategy: z.ZodNullable<z.ZodOptional<z.ZodObject<{
+            type: z.ZodOptional<z.ZodEnum<["project_primary", "git_worktree", "adapter_managed", "cloud_sandbox"]>>;
+            baseRef: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+            branchTemplate: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+            worktreeParentDir: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+            provisionCommand: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+            teardownCommand: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        }, "strict", z.ZodTypeAny, {
+            type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+            baseRef?: string | null | undefined;
+            branchTemplate?: string | null | undefined;
+            worktreeParentDir?: string | null | undefined;
+            provisionCommand?: string | null | undefined;
+            teardownCommand?: string | null | undefined;
+        }, {
+            type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+            baseRef?: string | null | undefined;
+            branchTemplate?: string | null | undefined;
+            worktreeParentDir?: string | null | undefined;
+            provisionCommand?: string | null | undefined;
+            teardownCommand?: string | null | undefined;
+        }>>>;
+        workspaceRuntime: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+        branchPolicy: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+        pullRequestPolicy: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+        runtimePolicy: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+        cleanupPolicy: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+        authorizationPolicy: z.ZodNullable<z.ZodOptional<z.ZodObject<{
+            trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+            reviewPreset: z.ZodOptional<z.ZodObject<{
+                id: z.ZodLiteral<"low_trust_review">;
+                version: z.ZodLiteral<1>;
+                rawOutputDisposition: z.ZodLiteral<"quarantine">;
+            }, "strict", z.ZodTypeAny, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }>>;
+            trustBoundary: z.ZodOptional<z.ZodObject<{
+                mode: z.ZodLiteral<"low_trust_review">;
+                companyId: z.ZodOptional<z.ZodString>;
+                projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                rootIssueId: z.ZodOptional<z.ZodString>;
+                issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                    type: z.ZodLiteral<"issue">;
+                    issueId: z.ZodString;
+                }, "strict", z.ZodTypeAny, {
+                    type: "issue";
+                    issueId: string;
+                }, {
+                    type: "issue";
+                    issueId: string;
+                }>>;
+            }, "strict", z.ZodTypeAny, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }>>;
+        }, "strip", z.ZodUnknown, z.objectOutputType<{
+            trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+            reviewPreset: z.ZodOptional<z.ZodObject<{
+                id: z.ZodLiteral<"low_trust_review">;
+                version: z.ZodLiteral<1>;
+                rawOutputDisposition: z.ZodLiteral<"quarantine">;
+            }, "strict", z.ZodTypeAny, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }>>;
+            trustBoundary: z.ZodOptional<z.ZodObject<{
+                mode: z.ZodLiteral<"low_trust_review">;
+                companyId: z.ZodOptional<z.ZodString>;
+                projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                rootIssueId: z.ZodOptional<z.ZodString>;
+                issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                    type: z.ZodLiteral<"issue">;
+                    issueId: z.ZodString;
+                }, "strict", z.ZodTypeAny, {
+                    type: "issue";
+                    issueId: string;
+                }, {
+                    type: "issue";
+                    issueId: string;
+                }>>;
+            }, "strict", z.ZodTypeAny, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }>>;
+        }, z.ZodUnknown, "strip">, z.objectInputType<{
+            trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+            reviewPreset: z.ZodOptional<z.ZodObject<{
+                id: z.ZodLiteral<"low_trust_review">;
+                version: z.ZodLiteral<1>;
+                rawOutputDisposition: z.ZodLiteral<"quarantine">;
+            }, "strict", z.ZodTypeAny, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }>>;
+            trustBoundary: z.ZodOptional<z.ZodObject<{
+                mode: z.ZodLiteral<"low_trust_review">;
+                companyId: z.ZodOptional<z.ZodString>;
+                projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                rootIssueId: z.ZodOptional<z.ZodString>;
+                issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                    type: z.ZodLiteral<"issue">;
+                    issueId: z.ZodString;
+                }, "strict", z.ZodTypeAny, {
+                    type: "issue";
+                    issueId: string;
+                }, {
+                    type: "issue";
+                    issueId: string;
+                }>>;
+            }, "strict", z.ZodTypeAny, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }>>;
+        }, z.ZodUnknown, "strip">>>>;
+    }, "strict", z.ZodTypeAny, {
+        enabled: boolean;
+        environmentId?: string | null | undefined;
+        workspaceStrategy?: {
+            type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+            baseRef?: string | null | undefined;
+            branchTemplate?: string | null | undefined;
+            worktreeParentDir?: string | null | undefined;
+            provisionCommand?: string | null | undefined;
+            teardownCommand?: string | null | undefined;
+        } | null | undefined;
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        authorizationPolicy?: z.objectOutputType<{
+            trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+            reviewPreset: z.ZodOptional<z.ZodObject<{
+                id: z.ZodLiteral<"low_trust_review">;
+                version: z.ZodLiteral<1>;
+                rawOutputDisposition: z.ZodLiteral<"quarantine">;
+            }, "strict", z.ZodTypeAny, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }>>;
+            trustBoundary: z.ZodOptional<z.ZodObject<{
+                mode: z.ZodLiteral<"low_trust_review">;
+                companyId: z.ZodOptional<z.ZodString>;
+                projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                rootIssueId: z.ZodOptional<z.ZodString>;
+                issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                    type: z.ZodLiteral<"issue">;
+                    issueId: z.ZodString;
+                }, "strict", z.ZodTypeAny, {
+                    type: "issue";
+                    issueId: string;
+                }, {
+                    type: "issue";
+                    issueId: string;
+                }>>;
+            }, "strict", z.ZodTypeAny, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }>>;
+        }, z.ZodUnknown, "strip"> | null | undefined;
+        defaultMode?: "shared_workspace" | "isolated_workspace" | "operator_branch" | "adapter_default" | undefined;
+        allowIssueOverride?: boolean | undefined;
+        defaultProjectWorkspaceId?: string | null | undefined;
+        branchPolicy?: Record<string, unknown> | null | undefined;
+        pullRequestPolicy?: Record<string, unknown> | null | undefined;
+        runtimePolicy?: Record<string, unknown> | null | undefined;
+        cleanupPolicy?: Record<string, unknown> | null | undefined;
+    }, {
+        enabled: boolean;
+        environmentId?: string | null | undefined;
+        workspaceStrategy?: {
+            type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+            baseRef?: string | null | undefined;
+            branchTemplate?: string | null | undefined;
+            worktreeParentDir?: string | null | undefined;
+            provisionCommand?: string | null | undefined;
+            teardownCommand?: string | null | undefined;
+        } | null | undefined;
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        authorizationPolicy?: z.objectInputType<{
+            trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+            reviewPreset: z.ZodOptional<z.ZodObject<{
+                id: z.ZodLiteral<"low_trust_review">;
+                version: z.ZodLiteral<1>;
+                rawOutputDisposition: z.ZodLiteral<"quarantine">;
+            }, "strict", z.ZodTypeAny, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }>>;
+            trustBoundary: z.ZodOptional<z.ZodObject<{
+                mode: z.ZodLiteral<"low_trust_review">;
+                companyId: z.ZodOptional<z.ZodString>;
+                projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                rootIssueId: z.ZodOptional<z.ZodString>;
+                issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                    type: z.ZodLiteral<"issue">;
+                    issueId: z.ZodString;
+                }, "strict", z.ZodTypeAny, {
+                    type: "issue";
+                    issueId: string;
+                }, {
+                    type: "issue";
+                    issueId: string;
+                }>>;
+            }, "strict", z.ZodTypeAny, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }>>;
+        }, z.ZodUnknown, "strip"> | null | undefined;
+        defaultMode?: "shared_workspace" | "isolated_workspace" | "operator_branch" | "adapter_default" | undefined;
+        allowIssueOverride?: boolean | undefined;
+        defaultProjectWorkspaceId?: string | null | undefined;
+        branchPolicy?: Record<string, unknown> | null | undefined;
+        pullRequestPolicy?: Record<string, unknown> | null | undefined;
+        runtimePolicy?: Record<string, unknown> | null | undefined;
+        cleanupPolicy?: Record<string, unknown> | null | undefined;
+    }>>>;
+    archivedAt: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+}, "strip", z.ZodTypeAny, {
+    status: "backlog" | "in_progress" | "cancelled" | "completed" | "planned";
+    name: string;
+    env?: Record<string, string | {
+        type: "plain";
+        value: string;
+    } | {
+        type: "secret_ref";
+        secretId: string;
+        version?: number | "latest" | undefined;
+        projectionClass?: "unclassified" | "class_3_static_lease" | undefined;
+        projectionAllowlistKey?: string | null | undefined;
+    } | {
+        key: string;
+        required: boolean;
+        type: "user_secret_ref";
+        allowMissingOverride: boolean;
+        version?: number | "latest" | undefined;
+    }> | null | undefined;
+    description?: string | null | undefined;
+    workspace?: {
+        isPrimary: boolean;
+        cwd?: string | null | undefined;
+        name?: string | undefined;
+        metadata?: Record<string, unknown> | null | undefined;
+        runtimeConfig?: {
+            workspaceRuntime?: Record<string, unknown> | null | undefined;
+            desiredState?: "running" | "manual" | "stopped" | null | undefined;
+            serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+        } | null | undefined;
+        cleanupCommand?: string | null | undefined;
+        repoUrl?: string | null | undefined;
+        sourceType?: "local_path" | "git_repo" | "remote_managed" | "non_git_path" | undefined;
+        repoRef?: string | null | undefined;
+        defaultRef?: string | null | undefined;
+        visibility?: "default" | "advanced" | undefined;
+        setupCommand?: string | null | undefined;
+        remoteWorkspaceRef?: string | null | undefined;
+        remoteProvider?: string | null | undefined;
+        sharedWorkspaceKey?: string | null | undefined;
+    } | undefined;
+    color?: string | null | undefined;
+    icon?: "cpu" | "brain" | "zap" | "rocket" | "code" | "terminal" | "shield" | "search" | "wrench" | "hammer" | "lightbulb" | "sparkles" | "star" | "heart" | "flame" | "bug" | "cog" | "database" | "globe" | "lock" | "mail" | "message-square" | "file-code" | "git-branch" | "package" | "puzzle" | "target" | "atom" | "radar" | "telescope" | "crown" | "gem" | "hexagon" | "folder" | "boxes" | "box" | "layers" | "briefcase" | "compass" | null | undefined;
+    goalId?: string | null | undefined;
+    archivedAt?: string | null | undefined;
+    targetDate?: string | null | undefined;
+    executionWorkspacePolicy?: {
+        enabled: boolean;
+        environmentId?: string | null | undefined;
+        workspaceStrategy?: {
+            type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+            baseRef?: string | null | undefined;
+            branchTemplate?: string | null | undefined;
+            worktreeParentDir?: string | null | undefined;
+            provisionCommand?: string | null | undefined;
+            teardownCommand?: string | null | undefined;
+        } | null | undefined;
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        authorizationPolicy?: z.objectOutputType<{
+            trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+            reviewPreset: z.ZodOptional<z.ZodObject<{
+                id: z.ZodLiteral<"low_trust_review">;
+                version: z.ZodLiteral<1>;
+                rawOutputDisposition: z.ZodLiteral<"quarantine">;
+            }, "strict", z.ZodTypeAny, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }>>;
+            trustBoundary: z.ZodOptional<z.ZodObject<{
+                mode: z.ZodLiteral<"low_trust_review">;
+                companyId: z.ZodOptional<z.ZodString>;
+                projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                rootIssueId: z.ZodOptional<z.ZodString>;
+                issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                    type: z.ZodLiteral<"issue">;
+                    issueId: z.ZodString;
+                }, "strict", z.ZodTypeAny, {
+                    type: "issue";
+                    issueId: string;
+                }, {
+                    type: "issue";
+                    issueId: string;
+                }>>;
+            }, "strict", z.ZodTypeAny, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }>>;
+        }, z.ZodUnknown, "strip"> | null | undefined;
+        defaultMode?: "shared_workspace" | "isolated_workspace" | "operator_branch" | "adapter_default" | undefined;
+        allowIssueOverride?: boolean | undefined;
+        defaultProjectWorkspaceId?: string | null | undefined;
+        branchPolicy?: Record<string, unknown> | null | undefined;
+        pullRequestPolicy?: Record<string, unknown> | null | undefined;
+        runtimePolicy?: Record<string, unknown> | null | undefined;
+        cleanupPolicy?: Record<string, unknown> | null | undefined;
+    } | null | undefined;
+    goalIds?: string[] | undefined;
+    leadAgentId?: string | null | undefined;
+}, {
+    name: string;
+    env?: Record<string, string | {
+        type: "plain";
+        value: string;
+    } | {
+        type: "secret_ref";
+        secretId: string;
+        version?: number | "latest" | undefined;
+        projectionClass?: "unclassified" | "class_3_static_lease" | undefined;
+        projectionAllowlistKey?: string | null | undefined;
+    } | {
+        key: string;
+        type: "user_secret_ref";
+        required?: boolean | undefined;
+        version?: number | "latest" | undefined;
+        allowMissingOverride?: boolean | undefined;
+    }> | null | undefined;
+    description?: string | null | undefined;
+    workspace?: {
+        cwd?: string | null | undefined;
+        name?: string | undefined;
+        metadata?: Record<string, unknown> | null | undefined;
+        runtimeConfig?: {
+            workspaceRuntime?: Record<string, unknown> | null | undefined;
+            desiredState?: "running" | "manual" | "stopped" | null | undefined;
+            serviceStates?: Record<string, "running" | "manual" | "stopped"> | null | undefined;
+        } | null | undefined;
+        cleanupCommand?: string | null | undefined;
+        repoUrl?: string | null | undefined;
+        sourceType?: "local_path" | "git_repo" | "remote_managed" | "non_git_path" | undefined;
+        repoRef?: string | null | undefined;
+        defaultRef?: string | null | undefined;
+        visibility?: "default" | "advanced" | undefined;
+        setupCommand?: string | null | undefined;
+        isPrimary?: boolean | undefined;
+        remoteWorkspaceRef?: string | null | undefined;
+        remoteProvider?: string | null | undefined;
+        sharedWorkspaceKey?: string | null | undefined;
+    } | undefined;
+    status?: "backlog" | "in_progress" | "cancelled" | "completed" | "planned" | undefined;
+    color?: string | null | undefined;
+    icon?: "cpu" | "brain" | "zap" | "rocket" | "code" | "terminal" | "shield" | "search" | "wrench" | "hammer" | "lightbulb" | "sparkles" | "star" | "heart" | "flame" | "bug" | "cog" | "database" | "globe" | "lock" | "mail" | "message-square" | "file-code" | "git-branch" | "package" | "puzzle" | "target" | "atom" | "radar" | "telescope" | "crown" | "gem" | "hexagon" | "folder" | "boxes" | "box" | "layers" | "briefcase" | "compass" | null | undefined;
+    goalId?: string | null | undefined;
+    archivedAt?: string | null | undefined;
+    targetDate?: string | null | undefined;
+    executionWorkspacePolicy?: {
+        enabled: boolean;
+        environmentId?: string | null | undefined;
+        workspaceStrategy?: {
+            type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+            baseRef?: string | null | undefined;
+            branchTemplate?: string | null | undefined;
+            worktreeParentDir?: string | null | undefined;
+            provisionCommand?: string | null | undefined;
+            teardownCommand?: string | null | undefined;
+        } | null | undefined;
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        authorizationPolicy?: z.objectInputType<{
+            trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+            reviewPreset: z.ZodOptional<z.ZodObject<{
+                id: z.ZodLiteral<"low_trust_review">;
+                version: z.ZodLiteral<1>;
+                rawOutputDisposition: z.ZodLiteral<"quarantine">;
+            }, "strict", z.ZodTypeAny, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }>>;
+            trustBoundary: z.ZodOptional<z.ZodObject<{
+                mode: z.ZodLiteral<"low_trust_review">;
+                companyId: z.ZodOptional<z.ZodString>;
+                projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                rootIssueId: z.ZodOptional<z.ZodString>;
+                issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                    type: z.ZodLiteral<"issue">;
+                    issueId: z.ZodString;
+                }, "strict", z.ZodTypeAny, {
+                    type: "issue";
+                    issueId: string;
+                }, {
+                    type: "issue";
+                    issueId: string;
+                }>>;
+            }, "strict", z.ZodTypeAny, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }>>;
+        }, z.ZodUnknown, "strip"> | null | undefined;
+        defaultMode?: "shared_workspace" | "isolated_workspace" | "operator_branch" | "adapter_default" | undefined;
+        allowIssueOverride?: boolean | undefined;
+        defaultProjectWorkspaceId?: string | null | undefined;
+        branchPolicy?: Record<string, unknown> | null | undefined;
+        pullRequestPolicy?: Record<string, unknown> | null | undefined;
+        runtimePolicy?: Record<string, unknown> | null | undefined;
+        cleanupPolicy?: Record<string, unknown> | null | undefined;
+    } | null | undefined;
+    goalIds?: string[] | undefined;
+    leadAgentId?: string | null | undefined;
+}>;
+export type CreateProject = z.infer<typeof createProjectSchema>;
+export declare const updateProjectSchema: z.ZodObject<{
+    goalId: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+    goalIds: z.ZodOptional<z.ZodOptional<z.ZodArray<z.ZodString, "many">>>;
+    name: z.ZodOptional<z.ZodString>;
+    description: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+    status: z.ZodOptional<z.ZodDefault<z.ZodOptional<z.ZodEnum<["backlog", "planned", "in_progress", "completed", "cancelled"]>>>>;
+    leadAgentId: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+    targetDate: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+    color: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+    icon: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodEnum<["folder", "rocket", "code", "terminal", "database", "globe", "package", "boxes", "box", "layers", "briefcase", "compass", "target", "flame", "zap", "star", "bug", "wrench", "hammer", "lightbulb", "sparkles", "shield", "lock", "search", "cog", "brain", "cpu", "git-branch", "file-code", "puzzle", "gem", "atom", "heart", "mail", "message-square", "crown", "radar", "telescope", "hexagon"]>>>>;
+    env: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnion<[z.ZodString, z.ZodObject<{
+        type: z.ZodLiteral<"plain">;
+        value: z.ZodString;
+    }, "strip", z.ZodTypeAny, {
+        type: "plain";
+        value: string;
+    }, {
+        type: "plain";
+        value: string;
+    }>, z.ZodObject<{
+        type: z.ZodLiteral<"secret_ref">;
+        secretId: z.ZodString;
+        version: z.ZodOptional<z.ZodUnion<[z.ZodLiteral<"latest">, z.ZodNumber]>>;
+        projectionClass: z.ZodOptional<z.ZodEnum<["unclassified", "class_3_static_lease"]>>;
+        projectionAllowlistKey: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+    }, "strip", z.ZodTypeAny, {
+        type: "secret_ref";
+        secretId: string;
+        version?: number | "latest" | undefined;
+        projectionClass?: "unclassified" | "class_3_static_lease" | undefined;
+        projectionAllowlistKey?: string | null | undefined;
+    }, {
+        type: "secret_ref";
+        secretId: string;
+        version?: number | "latest" | undefined;
+        projectionClass?: "unclassified" | "class_3_static_lease" | undefined;
+        projectionAllowlistKey?: string | null | undefined;
+    }>, z.ZodObject<{
+        type: z.ZodLiteral<"user_secret_ref">;
+        key: z.ZodString;
+        version: z.ZodOptional<z.ZodUnion<[z.ZodLiteral<"latest">, z.ZodNumber]>>;
+        required: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+        allowMissingOverride: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
+    }, "strip", z.ZodTypeAny, {
+        key: string;
+        required: boolean;
+        type: "user_secret_ref";
+        allowMissingOverride: boolean;
+        version?: number | "latest" | undefined;
+    }, {
+        key: string;
+        type: "user_secret_ref";
+        required?: boolean | undefined;
+        version?: number | "latest" | undefined;
+        allowMissingOverride?: boolean | undefined;
+    }>]>>>>>;
+    executionWorkspacePolicy: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodObject<{
+        enabled: z.ZodBoolean;
+        defaultMode: z.ZodOptional<z.ZodEnum<["shared_workspace", "isolated_workspace", "operator_branch", "adapter_default"]>>;
+        allowIssueOverride: z.ZodOptional<z.ZodBoolean>;
+        defaultProjectWorkspaceId: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        environmentId: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        workspaceStrategy: z.ZodNullable<z.ZodOptional<z.ZodObject<{
+            type: z.ZodOptional<z.ZodEnum<["project_primary", "git_worktree", "adapter_managed", "cloud_sandbox"]>>;
+            baseRef: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+            branchTemplate: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+            worktreeParentDir: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+            provisionCommand: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+            teardownCommand: z.ZodNullable<z.ZodOptional<z.ZodString>>;
+        }, "strict", z.ZodTypeAny, {
+            type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+            baseRef?: string | null | undefined;
+            branchTemplate?: string | null | undefined;
+            worktreeParentDir?: string | null | undefined;
+            provisionCommand?: string | null | undefined;
+            teardownCommand?: string | null | undefined;
+        }, {
+            type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+            baseRef?: string | null | undefined;
+            branchTemplate?: string | null | undefined;
+            worktreeParentDir?: string | null | undefined;
+            provisionCommand?: string | null | undefined;
+            teardownCommand?: string | null | undefined;
+        }>>>;
+        workspaceRuntime: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+        branchPolicy: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+        pullRequestPolicy: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+        runtimePolicy: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+        cleanupPolicy: z.ZodNullable<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>>;
+        authorizationPolicy: z.ZodNullable<z.ZodOptional<z.ZodObject<{
+            trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+            reviewPreset: z.ZodOptional<z.ZodObject<{
+                id: z.ZodLiteral<"low_trust_review">;
+                version: z.ZodLiteral<1>;
+                rawOutputDisposition: z.ZodLiteral<"quarantine">;
+            }, "strict", z.ZodTypeAny, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }>>;
+            trustBoundary: z.ZodOptional<z.ZodObject<{
+                mode: z.ZodLiteral<"low_trust_review">;
+                companyId: z.ZodOptional<z.ZodString>;
+                projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                rootIssueId: z.ZodOptional<z.ZodString>;
+                issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                    type: z.ZodLiteral<"issue">;
+                    issueId: z.ZodString;
+                }, "strict", z.ZodTypeAny, {
+                    type: "issue";
+                    issueId: string;
+                }, {
+                    type: "issue";
+                    issueId: string;
+                }>>;
+            }, "strict", z.ZodTypeAny, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }>>;
+        }, "strip", z.ZodUnknown, z.objectOutputType<{
+            trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+            reviewPreset: z.ZodOptional<z.ZodObject<{
+                id: z.ZodLiteral<"low_trust_review">;
+                version: z.ZodLiteral<1>;
+                rawOutputDisposition: z.ZodLiteral<"quarantine">;
+            }, "strict", z.ZodTypeAny, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }>>;
+            trustBoundary: z.ZodOptional<z.ZodObject<{
+                mode: z.ZodLiteral<"low_trust_review">;
+                companyId: z.ZodOptional<z.ZodString>;
+                projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                rootIssueId: z.ZodOptional<z.ZodString>;
+                issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                    type: z.ZodLiteral<"issue">;
+                    issueId: z.ZodString;
+                }, "strict", z.ZodTypeAny, {
+                    type: "issue";
+                    issueId: string;
+                }, {
+                    type: "issue";
+                    issueId: string;
+                }>>;
+            }, "strict", z.ZodTypeAny, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }>>;
+        }, z.ZodUnknown, "strip">, z.objectInputType<{
+            trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+            reviewPreset: z.ZodOptional<z.ZodObject<{
+                id: z.ZodLiteral<"low_trust_review">;
+                version: z.ZodLiteral<1>;
+                rawOutputDisposition: z.ZodLiteral<"quarantine">;
+            }, "strict", z.ZodTypeAny, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }>>;
+            trustBoundary: z.ZodOptional<z.ZodObject<{
+                mode: z.ZodLiteral<"low_trust_review">;
+                companyId: z.ZodOptional<z.ZodString>;
+                projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                rootIssueId: z.ZodOptional<z.ZodString>;
+                issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                    type: z.ZodLiteral<"issue">;
+                    issueId: z.ZodString;
+                }, "strict", z.ZodTypeAny, {
+                    type: "issue";
+                    issueId: string;
+                }, {
+                    type: "issue";
+                    issueId: string;
+                }>>;
+            }, "strict", z.ZodTypeAny, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }>>;
+        }, z.ZodUnknown, "strip">>>>;
+    }, "strict", z.ZodTypeAny, {
+        enabled: boolean;
+        environmentId?: string | null | undefined;
+        workspaceStrategy?: {
+            type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+            baseRef?: string | null | undefined;
+            branchTemplate?: string | null | undefined;
+            worktreeParentDir?: string | null | undefined;
+            provisionCommand?: string | null | undefined;
+            teardownCommand?: string | null | undefined;
+        } | null | undefined;
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        authorizationPolicy?: z.objectOutputType<{
+            trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+            reviewPreset: z.ZodOptional<z.ZodObject<{
+                id: z.ZodLiteral<"low_trust_review">;
+                version: z.ZodLiteral<1>;
+                rawOutputDisposition: z.ZodLiteral<"quarantine">;
+            }, "strict", z.ZodTypeAny, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }>>;
+            trustBoundary: z.ZodOptional<z.ZodObject<{
+                mode: z.ZodLiteral<"low_trust_review">;
+                companyId: z.ZodOptional<z.ZodString>;
+                projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                rootIssueId: z.ZodOptional<z.ZodString>;
+                issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                    type: z.ZodLiteral<"issue">;
+                    issueId: z.ZodString;
+                }, "strict", z.ZodTypeAny, {
+                    type: "issue";
+                    issueId: string;
+                }, {
+                    type: "issue";
+                    issueId: string;
+                }>>;
+            }, "strict", z.ZodTypeAny, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }>>;
+        }, z.ZodUnknown, "strip"> | null | undefined;
+        defaultMode?: "shared_workspace" | "isolated_workspace" | "operator_branch" | "adapter_default" | undefined;
+        allowIssueOverride?: boolean | undefined;
+        defaultProjectWorkspaceId?: string | null | undefined;
+        branchPolicy?: Record<string, unknown> | null | undefined;
+        pullRequestPolicy?: Record<string, unknown> | null | undefined;
+        runtimePolicy?: Record<string, unknown> | null | undefined;
+        cleanupPolicy?: Record<string, unknown> | null | undefined;
+    }, {
+        enabled: boolean;
+        environmentId?: string | null | undefined;
+        workspaceStrategy?: {
+            type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+            baseRef?: string | null | undefined;
+            branchTemplate?: string | null | undefined;
+            worktreeParentDir?: string | null | undefined;
+            provisionCommand?: string | null | undefined;
+            teardownCommand?: string | null | undefined;
+        } | null | undefined;
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        authorizationPolicy?: z.objectInputType<{
+            trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+            reviewPreset: z.ZodOptional<z.ZodObject<{
+                id: z.ZodLiteral<"low_trust_review">;
+                version: z.ZodLiteral<1>;
+                rawOutputDisposition: z.ZodLiteral<"quarantine">;
+            }, "strict", z.ZodTypeAny, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }>>;
+            trustBoundary: z.ZodOptional<z.ZodObject<{
+                mode: z.ZodLiteral<"low_trust_review">;
+                companyId: z.ZodOptional<z.ZodString>;
+                projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                rootIssueId: z.ZodOptional<z.ZodString>;
+                issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                    type: z.ZodLiteral<"issue">;
+                    issueId: z.ZodString;
+                }, "strict", z.ZodTypeAny, {
+                    type: "issue";
+                    issueId: string;
+                }, {
+                    type: "issue";
+                    issueId: string;
+                }>>;
+            }, "strict", z.ZodTypeAny, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }>>;
+        }, z.ZodUnknown, "strip"> | null | undefined;
+        defaultMode?: "shared_workspace" | "isolated_workspace" | "operator_branch" | "adapter_default" | undefined;
+        allowIssueOverride?: boolean | undefined;
+        defaultProjectWorkspaceId?: string | null | undefined;
+        branchPolicy?: Record<string, unknown> | null | undefined;
+        pullRequestPolicy?: Record<string, unknown> | null | undefined;
+        runtimePolicy?: Record<string, unknown> | null | undefined;
+        cleanupPolicy?: Record<string, unknown> | null | undefined;
+    }>>>>;
+    archivedAt: z.ZodOptional<z.ZodNullable<z.ZodOptional<z.ZodString>>>;
+}, "strip", z.ZodTypeAny, {
+    env?: Record<string, string | {
+        type: "plain";
+        value: string;
+    } | {
+        type: "secret_ref";
+        secretId: string;
+        version?: number | "latest" | undefined;
+        projectionClass?: "unclassified" | "class_3_static_lease" | undefined;
+        projectionAllowlistKey?: string | null | undefined;
+    } | {
+        key: string;
+        required: boolean;
+        type: "user_secret_ref";
+        allowMissingOverride: boolean;
+        version?: number | "latest" | undefined;
+    }> | null | undefined;
+    description?: string | null | undefined;
+    status?: "backlog" | "in_progress" | "cancelled" | "completed" | "planned" | undefined;
+    color?: string | null | undefined;
+    icon?: "cpu" | "brain" | "zap" | "rocket" | "code" | "terminal" | "shield" | "search" | "wrench" | "hammer" | "lightbulb" | "sparkles" | "star" | "heart" | "flame" | "bug" | "cog" | "database" | "globe" | "lock" | "mail" | "message-square" | "file-code" | "git-branch" | "package" | "puzzle" | "target" | "atom" | "radar" | "telescope" | "crown" | "gem" | "hexagon" | "folder" | "boxes" | "box" | "layers" | "briefcase" | "compass" | null | undefined;
+    name?: string | undefined;
+    goalId?: string | null | undefined;
+    archivedAt?: string | null | undefined;
+    targetDate?: string | null | undefined;
+    executionWorkspacePolicy?: {
+        enabled: boolean;
+        environmentId?: string | null | undefined;
+        workspaceStrategy?: {
+            type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+            baseRef?: string | null | undefined;
+            branchTemplate?: string | null | undefined;
+            worktreeParentDir?: string | null | undefined;
+            provisionCommand?: string | null | undefined;
+            teardownCommand?: string | null | undefined;
+        } | null | undefined;
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        authorizationPolicy?: z.objectOutputType<{
+            trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+            reviewPreset: z.ZodOptional<z.ZodObject<{
+                id: z.ZodLiteral<"low_trust_review">;
+                version: z.ZodLiteral<1>;
+                rawOutputDisposition: z.ZodLiteral<"quarantine">;
+            }, "strict", z.ZodTypeAny, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }>>;
+            trustBoundary: z.ZodOptional<z.ZodObject<{
+                mode: z.ZodLiteral<"low_trust_review">;
+                companyId: z.ZodOptional<z.ZodString>;
+                projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                rootIssueId: z.ZodOptional<z.ZodString>;
+                issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                    type: z.ZodLiteral<"issue">;
+                    issueId: z.ZodString;
+                }, "strict", z.ZodTypeAny, {
+                    type: "issue";
+                    issueId: string;
+                }, {
+                    type: "issue";
+                    issueId: string;
+                }>>;
+            }, "strict", z.ZodTypeAny, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }>>;
+        }, z.ZodUnknown, "strip"> | null | undefined;
+        defaultMode?: "shared_workspace" | "isolated_workspace" | "operator_branch" | "adapter_default" | undefined;
+        allowIssueOverride?: boolean | undefined;
+        defaultProjectWorkspaceId?: string | null | undefined;
+        branchPolicy?: Record<string, unknown> | null | undefined;
+        pullRequestPolicy?: Record<string, unknown> | null | undefined;
+        runtimePolicy?: Record<string, unknown> | null | undefined;
+        cleanupPolicy?: Record<string, unknown> | null | undefined;
+    } | null | undefined;
+    goalIds?: string[] | undefined;
+    leadAgentId?: string | null | undefined;
+}, {
+    env?: Record<string, string | {
+        type: "plain";
+        value: string;
+    } | {
+        type: "secret_ref";
+        secretId: string;
+        version?: number | "latest" | undefined;
+        projectionClass?: "unclassified" | "class_3_static_lease" | undefined;
+        projectionAllowlistKey?: string | null | undefined;
+    } | {
+        key: string;
+        type: "user_secret_ref";
+        required?: boolean | undefined;
+        version?: number | "latest" | undefined;
+        allowMissingOverride?: boolean | undefined;
+    }> | null | undefined;
+    description?: string | null | undefined;
+    status?: "backlog" | "in_progress" | "cancelled" | "completed" | "planned" | undefined;
+    color?: string | null | undefined;
+    icon?: "cpu" | "brain" | "zap" | "rocket" | "code" | "terminal" | "shield" | "search" | "wrench" | "hammer" | "lightbulb" | "sparkles" | "star" | "heart" | "flame" | "bug" | "cog" | "database" | "globe" | "lock" | "mail" | "message-square" | "file-code" | "git-branch" | "package" | "puzzle" | "target" | "atom" | "radar" | "telescope" | "crown" | "gem" | "hexagon" | "folder" | "boxes" | "box" | "layers" | "briefcase" | "compass" | null | undefined;
+    name?: string | undefined;
+    goalId?: string | null | undefined;
+    archivedAt?: string | null | undefined;
+    targetDate?: string | null | undefined;
+    executionWorkspacePolicy?: {
+        enabled: boolean;
+        environmentId?: string | null | undefined;
+        workspaceStrategy?: {
+            type?: "project_primary" | "git_worktree" | "adapter_managed" | "cloud_sandbox" | undefined;
+            baseRef?: string | null | undefined;
+            branchTemplate?: string | null | undefined;
+            worktreeParentDir?: string | null | undefined;
+            provisionCommand?: string | null | undefined;
+            teardownCommand?: string | null | undefined;
+        } | null | undefined;
+        workspaceRuntime?: Record<string, unknown> | null | undefined;
+        authorizationPolicy?: z.objectInputType<{
+            trustPreset: z.ZodOptional<z.ZodEnum<["standard", "low_trust_review"]>>;
+            reviewPreset: z.ZodOptional<z.ZodObject<{
+                id: z.ZodLiteral<"low_trust_review">;
+                version: z.ZodLiteral<1>;
+                rawOutputDisposition: z.ZodLiteral<"quarantine">;
+            }, "strict", z.ZodTypeAny, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }, {
+                id: "low_trust_review";
+                version: 1;
+                rawOutputDisposition: "quarantine";
+            }>>;
+            trustBoundary: z.ZodOptional<z.ZodObject<{
+                mode: z.ZodLiteral<"low_trust_review">;
+                companyId: z.ZodOptional<z.ZodString>;
+                projectIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                rootIssueId: z.ZodOptional<z.ZodString>;
+                issueIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedAgentIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedSecretBindingIds: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                allowedToolClasses: z.ZodOptional<z.ZodArray<z.ZodString, "many">>;
+                outputPromotionTarget: z.ZodOptional<z.ZodObject<{
+                    type: z.ZodLiteral<"issue">;
+                    issueId: z.ZodString;
+                }, "strict", z.ZodTypeAny, {
+                    type: "issue";
+                    issueId: string;
+                }, {
+                    type: "issue";
+                    issueId: string;
+                }>>;
+            }, "strict", z.ZodTypeAny, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }, {
+                mode: "low_trust_review";
+                companyId?: string | undefined;
+                projectIds?: string[] | undefined;
+                issueIds?: string[] | undefined;
+                rootIssueId?: string | undefined;
+                allowedAgentIds?: string[] | undefined;
+                allowedSecretBindingIds?: string[] | undefined;
+                allowedToolClasses?: string[] | undefined;
+                outputPromotionTarget?: {
+                    type: "issue";
+                    issueId: string;
+                } | undefined;
+            }>>;
+        }, z.ZodUnknown, "strip"> | null | undefined;
+        defaultMode?: "shared_workspace" | "isolated_workspace" | "operator_branch" | "adapter_default" | undefined;
+        allowIssueOverride?: boolean | undefined;
+        defaultProjectWorkspaceId?: string | null | undefined;
+        branchPolicy?: Record<string, unknown> | null | undefined;
+        pullRequestPolicy?: Record<string, unknown> | null | undefined;
+        runtimePolicy?: Record<string, unknown> | null | undefined;
+        cleanupPolicy?: Record<string, unknown> | null | undefined;
+    } | null | undefined;
+    goalIds?: string[] | undefined;
+    leadAgentId?: string | null | undefined;
+}>;
+export type UpdateProject = z.infer<typeof updateProjectSchema>;
+export type ProjectExecutionWorkspacePolicy = z.infer<typeof projectExecutionWorkspacePolicySchema>;
+//# sourceMappingURL=project.d.ts.map

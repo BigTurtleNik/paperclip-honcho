@@ -1,0 +1,108 @@
+import { z } from "zod";
+export declare const COMPANY_SEARCH_MAX_QUERY_LENGTH = 200;
+export declare const COMPANY_SEARCH_MAX_TOKENS = 8;
+export declare const COMPANY_SEARCH_DEFAULT_LIMIT = 20;
+export declare const COMPANY_SEARCH_MAX_LIMIT = 50;
+export declare const COMPANY_SEARCH_MAX_OFFSET = 200;
+export declare const COMPANY_SEARCH_EXTRACT_DEFAULT_LIMIT = 100;
+export declare const COMPANY_SEARCH_EXTRACT_MAX_LIMIT = 200;
+export declare const COMPANY_SEARCH_EXTRACT_MAX_OFFSET = 5000;
+export declare const COMPANY_SEARCH_EXTRACT_DEFAULT_MATCHES_PER_ISSUE = 20;
+export declare const COMPANY_SEARCH_EXTRACT_MAX_MATCHES_PER_ISSUE = 200;
+export declare const companySearchQuerySchema: z.ZodObject<{
+    q: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, string, unknown>;
+    scope: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, "projects" | "agents" | "issues" | "all" | "comments" | "documents" | "artifacts", unknown>;
+    limit: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, number, unknown>;
+    offset: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, number, unknown>;
+    status: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, ("backlog" | "todo" | "in_progress" | "in_review" | "done" | "blocked" | "cancelled")[], unknown>;
+    priority: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, ("critical" | "high" | "medium" | "low")[], unknown>;
+    assigneeAgentId: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, string | null | undefined, unknown>;
+    assigneeUserId: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, string | undefined, unknown>;
+    projectId: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, string | undefined, unknown>;
+    labelId: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, string | undefined, unknown>;
+    updatedWithin: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, string | undefined, unknown>;
+    updatedAfter: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, string | undefined, unknown>;
+    sort: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, "priority" | "created" | "updated" | "relevance", unknown>;
+}, "strip", z.ZodTypeAny, {
+    status: ("backlog" | "todo" | "in_progress" | "in_review" | "done" | "blocked" | "cancelled")[];
+    sort: "priority" | "created" | "updated" | "relevance";
+    priority: ("critical" | "high" | "medium" | "low")[];
+    offset: number;
+    scope: "projects" | "agents" | "issues" | "all" | "comments" | "documents" | "artifacts";
+    limit: number;
+    q: string;
+    projectId?: string | undefined;
+    assigneeAgentId?: string | null | undefined;
+    assigneeUserId?: string | undefined;
+    labelId?: string | undefined;
+    updatedWithin?: string | undefined;
+    updatedAfter?: string | undefined;
+}, {
+    status?: unknown;
+    projectId?: unknown;
+    assigneeAgentId?: unknown;
+    sort?: unknown;
+    priority?: unknown;
+    assigneeUserId?: unknown;
+    offset?: unknown;
+    scope?: unknown;
+    limit?: unknown;
+    labelId?: unknown;
+    updatedWithin?: unknown;
+    updatedAfter?: unknown;
+    q?: unknown;
+}>;
+export type CompanySearchQuery = z.infer<typeof companySearchQuerySchema>;
+export declare const companySearchExtractQuerySchema: z.ZodEffects<z.ZodObject<{
+    contains: z.ZodEffects<z.ZodUnknown, string, unknown>;
+    kind: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, "url" | "literal", unknown>;
+    scope: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, "issues" | "all" | "comments" | "documents", unknown>;
+    limit: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, number, unknown>;
+    offset: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, number, unknown>;
+    matchesPerIssue: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, number, unknown>;
+    status: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, ("backlog" | "todo" | "in_progress" | "in_review" | "done" | "blocked" | "cancelled")[], unknown>;
+    updatedWithin: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, string | undefined, unknown>;
+    updatedAfter: z.ZodEffects<z.ZodOptional<z.ZodUnknown>, string | undefined, unknown>;
+}, "strip", z.ZodTypeAny, {
+    contains: string;
+    status: ("backlog" | "todo" | "in_progress" | "in_review" | "done" | "blocked" | "cancelled")[];
+    kind: "url" | "literal";
+    offset: number;
+    scope: "issues" | "all" | "comments" | "documents";
+    limit: number;
+    matchesPerIssue: number;
+    updatedWithin?: string | undefined;
+    updatedAfter?: string | undefined;
+}, {
+    contains?: unknown;
+    status?: unknown;
+    kind?: unknown;
+    offset?: unknown;
+    scope?: unknown;
+    limit?: unknown;
+    updatedWithin?: unknown;
+    updatedAfter?: unknown;
+    matchesPerIssue?: unknown;
+}>, {
+    contains: string;
+    status: ("backlog" | "todo" | "in_progress" | "in_review" | "done" | "blocked" | "cancelled")[];
+    kind: "url" | "literal";
+    offset: number;
+    scope: "issues" | "all" | "comments" | "documents";
+    limit: number;
+    matchesPerIssue: number;
+    updatedWithin?: string | undefined;
+    updatedAfter?: string | undefined;
+}, {
+    contains?: unknown;
+    status?: unknown;
+    kind?: unknown;
+    offset?: unknown;
+    scope?: unknown;
+    limit?: unknown;
+    updatedWithin?: unknown;
+    updatedAfter?: unknown;
+    matchesPerIssue?: unknown;
+}>;
+export type CompanySearchExtractQuery = z.infer<typeof companySearchExtractQuerySchema>;
+//# sourceMappingURL=search.d.ts.map
