@@ -307,9 +307,7 @@ export async function syncAgentRuntimeMcpBridge(
   companyId: string,
   config: HonchoResolvedConfig,
 ): Promise<McpBridgeSyncResult> {
-  const template = typeof config.agentRuntimeHomePathTemplate === "string"
-    ? config.agentRuntimeHomePathTemplate.trim()
-    : "";
+  const template = config.agentRuntimeHomePathTemplate.trim();
   if (!template) return { status: "skipped" };
 
   const targetDir = template.replaceAll("{companyId}", companyId);

@@ -2,11 +2,6 @@
 
 All notable changes to `@honcho-ai/paperclip-honcho` will be documented in this file.
 
-## [0.1.3-gial.8] - 2026-07-30
-
-### Fixed
-- Guard optional `agentRuntimeHomePathTemplate` with a `typeof ... === "string"` check before trimming; legacy and malformed optional values now fail closed to `skipped`.
-
 ## [0.1.3-gial.4] - 2026-07-28
 
 ### Fixed

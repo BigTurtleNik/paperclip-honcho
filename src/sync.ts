@@ -1686,19 +1686,10 @@ export async function searchMemory(
   const config = await getResolvedConfig(ctx, companyId);
   const client = await createHonchoClient({ ctx, config });
   const scope = params.scope ?? (params.issueId ? "session" : "workspace");
-  let targetPeerId: string | undefined;
-  if (scope === "session" && params.issueId) {
-    const issue = await ctx.issues.get(params.issueId, companyId);
-    const targetUserId = issue?.assigneeUserId ?? issue?.createdByUserId ?? null;
-    if (targetUserId) {
-      targetPeerId = await client.ensureUserPeer(companyId, targetUserId);
-    }
-  }
   return await client.searchMemory(companyId, agentId, {
     ...params,
     scope,
     limit: params.limit ?? DEFAULT_SEARCH_LIMIT,
-    targetPeerId,
   });
 }
 
@@ -1714,31 +1705,6 @@ export async function searchMessages(
     ...params,
     scope,
     limit: params.limit ?? DEFAULT_SEARCH_LIMIT,
-  });
-}
-
-export async function searchConclusions(
-  ctx: PluginContext,
-  agentId: string,
-  companyId: string,
-  params: SearchMemoryParams,
-) {
-  const config = await getResolvedConfig(ctx, companyId);
-  const client = await createHonchoClient({ ctx, config });
-  const scope = params.scope ?? (params.issueId ? "session" : "workspace");
-  let targetPeerId: string | undefined;
-  if (scope === "session" && params.issueId) {
-    const issue = await ctx.issues.get(params.issueId, companyId);
-    const targetUserId = issue?.assigneeUserId ?? issue?.createdByUserId ?? null;
-    if (targetUserId) {
-      targetPeerId = await client.ensureUserPeer(companyId, targetUserId);
-    }
-  }
-  return await client.searchConclusions(companyId, agentId, {
-    ...params,
-    scope,
-    limit: params.limit ?? DEFAULT_SEARCH_LIMIT,
-    targetPeerId,
   });
 }
 

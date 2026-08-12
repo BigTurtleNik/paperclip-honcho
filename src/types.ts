@@ -256,9 +256,7 @@ export type SearchMemoryParams = {
   scope?: HonchoSearchScope;
   limit?: number;
   summaryOnly?: boolean;
-  // Recovered gial.7 sources reference this field; the type-only module is
-  // omitted from production source maps, so the older gial.4 scaffold lacked it.
-  targetPeerId?: string | null;
+  targetPeerId?: string;
 };
 
 export type AskPeerParams = {

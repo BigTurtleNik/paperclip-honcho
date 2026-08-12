@@ -181,6 +181,18 @@ export function installFetchMock(options: FetchMockOptions = {}) {
     if (url.endsWith("/v3/workspaces")) {
       return new Response(JSON.stringify(options.workspaceResponse ?? { ok: true }), { status: 200 });
     }
+    if (url.endsWith("/search")) {
+      return new Response(JSON.stringify({
+        results: options.searchResults ?? [
+          {
+            id: "message-1",
+            content: "Raw message hit",
+            metadata: { sourceSystem: "paperclip", issueId: "iss_1" },
+            score: 0.99,
+          },
+        ],
+      }), { status: 200 });
+    }
     if (url.includes("/representation")) {
       return new Response(JSON.stringify({
         results: options.searchResults ?? [

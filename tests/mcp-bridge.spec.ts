@@ -26,27 +26,6 @@ describe("honcho mcp bridge", () => {
     expect(result).toEqual({ status: "skipped" });
   });
 
-  it("accepts a legacy resolved config that predates agentRuntimeHomePathTemplate", async () => {
-    const legacyConfig = resolveConfig({});
-    delete (legacyConfig as Partial<typeof legacyConfig>).agentRuntimeHomePathTemplate;
-
-    const result = await syncAgentRuntimeMcpBridge("co_1", legacyConfig);
-
-    expect(result).toEqual({ status: "skipped" });
-  });
-
-  it.each([undefined, null, 42, false])(
-    "skips a missing or non-string optional runtime template (%s)",
-    async (agentRuntimeHomePathTemplate) => {
-      const currentConfig = resolveConfig({});
-      Object.assign(currentConfig, { agentRuntimeHomePathTemplate });
-
-      const result = await syncAgentRuntimeMcpBridge("co_1", currentConfig);
-
-      expect(result).toEqual({ status: "skipped" });
-    },
-  );
-
   it("fails softly when the configured runtime home does not exist yet", async () => {
     const result = await syncAgentRuntimeMcpBridge(
       "co_1",

@@ -110,27 +110,6 @@ function buildRepresentationPreview(payload: HonchoRepresentationResult): string
   return null;
 }
 
-function normalizeSearchResults(payload: unknown): HonchoSearchResult[] {
-  const values = Array.isArray(payload)
-    ? payload
-    : payload && typeof payload === "object" && Array.isArray((payload as JsonRecord).results)
-      ? (payload as JsonRecord).results as unknown[]
-      : [];
-  return values.reduce<HonchoSearchResult[]>((results, value) => {
-    if (!value || typeof value !== "object" || Array.isArray(value)) return results;
-    const item = value as JsonRecord;
-    results.push({
-      id: typeof item.id === "string" ? item.id : item.id == null ? null : String(item.id),
-      content: typeof item.content === "string" ? item.content : null,
-      metadata: item.metadata && typeof item.metadata === "object" && !Array.isArray(item.metadata)
-        ? item.metadata as Record<string, unknown>
-        : null,
-      score: typeof item.score === "number" ? item.score : null,
-    });
-    return results;
-  }, []);
-}
-
 async function requestJson(
   ctx: PluginContext,
   config: HonchoResolvedConfig,
@@ -572,7 +551,7 @@ export class HonchoClient {
         method: "POST",
         body: JSON.stringify({
           session_id: scopedSessionId,
-          target: scopedSessionId ? params.targetPeerId : undefined,
+          ...(params.targetPeerId ? { target: params.targetPeerId } : {}),
           search_query: params.query,
           search_top_k: params.limit,
           ...(params.summaryOnly ? { summary_only: true } : {}),
@@ -580,29 +559,18 @@ export class HonchoClient {
       },
     );
     const data = payload as HonchoRepresentationResult;
-    const derived = Array.isArray(data.results)
-      ? data.results
-      : typeof data.representation === "string" && data.representation.trim()
-        ? [{ id: "representation", content: data.representation, metadata: data.metadata ?? null, score: null }]
-        : typeof data.content === "string" && data.content.trim()
-          ? [{ id: "content", content: data.content, metadata: data.metadata ?? null, score: null }]
-          : [];
-    // Representation is useful synthesized context, but it is not guaranteed to
-    // repeat exact source facts. Always return tenant/session-scoped source hits
-    // alongside it so callers can ground recall in the original messages.
-    const sources = await this.searchMessages(companyId, params);
-    const combined = [...sources, ...derived];
-    const seen = new Set<string>();
-    return combined.filter((item) => {
-      const key = `${item.id}:${item.content}`;
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
+    if (Array.isArray(data.results)) return data.results;
+    if (typeof data.representation === "string" && data.representation.trim()) {
+      return [{ id: "representation", content: data.representation, metadata: data.metadata ?? null, score: null }];
+    }
+    if (typeof data.content === "string" && data.content.trim()) {
+      return [{ id: "content", content: data.content, metadata: data.metadata ?? null, score: null }];
+    }
+    return [];
   }
 
   async searchMessages(companyId: string, params: SearchMemoryParams): Promise<HonchoSearchResult[]> {
-    const workspaceId = await this.ensureWorkspace(companyId);
+    const workspaceId = await this.workspaceId(companyId);
     const scopedSessionId = params.scope === "workspace"
       ? undefined
       : params.issueId
@@ -617,51 +585,16 @@ export class HonchoClient {
         method: "POST",
         body: JSON.stringify({
           query: params.query,
-          filters: scopedSessionId ? { session_id: scopedSessionId } : {},
+          ...(scopedSessionId ? { filters: { session_id: scopedSessionId } } : {}),
           limit: params.limit,
         }),
       },
     );
-    return normalizeSearchResults(payload);
-  }
-
-  async searchConclusions(companyId: string, agentId: string, params: SearchMemoryParams): Promise<HonchoSearchResult[]> {
-    const agent = await this.ctx.agents.get(agentId, companyId);
-    const observerPeerId = agent
-      ? await this.ensureAgentPeer(companyId, agent)
-      : await this.ensurePeer(companyId, peerIdForAgent(agentId, null), {
-        company_id: companyId,
-        agent_id: agentId,
-      }, {
-        observe_me: this.config.observe_me,
-        observe_others: this.config.observe_others,
-      });
-    const observedPeerId = params.targetPeerId ?? observerPeerId;
-    const workspaceId = await this.workspaceId(companyId);
-    const scopedSessionId = params.scope === "workspace"
-      ? undefined
-      : params.issueId
-        ? await this.sessionId(companyId, params.issueId)
-        : undefined;
-    const payload = await requestJson(
-      this.ctx,
-      this.config,
-      this.apiKey,
-      `${HONCHO_V3_PATH}/workspaces/${encodeURIComponent(workspaceId)}/conclusions/query`,
-      {
-        method: "POST",
-        body: JSON.stringify({
-          query: params.query,
-          top_k: params.limit,
-          filters: {
-            observer_id: observerPeerId,
-            observed_id: observedPeerId,
-            ...(scopedSessionId ? { session_id: scopedSessionId } : {}),
-          },
-        }),
-      },
-    );
-    return normalizeSearchResults(payload);
+    if (Array.isArray(payload)) return payload as HonchoSearchResult[];
+    const data = payload as { results?: HonchoSearchResult[]; items?: HonchoSearchResult[] };
+    if (Array.isArray(data.results)) return data.results;
+    if (Array.isArray(data.items)) return data.items;
+    return [];
   }
 
   async askPeer(companyId: string, agentId: string, params: AskPeerParams): Promise<HonchoChatResult> {

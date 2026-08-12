@@ -2,12 +2,8 @@ import type { PaperclipPluginManifestV1 } from "@paperclipai/plugin-sdk";
 import { DEFAULT_CONFIG, JOB_KEYS, EXPORT_NAMES, SLOT_IDS, TOOL_NAMES, PLUGIN_VERSION } from "./constants.js";
 
 const PLUGIN_ID = "honcho-ai.paperclip-honcho";
-type PluginJobDeclaration = NonNullable<PaperclipPluginManifestV1["jobs"]>[number];
-type CompanyScopedManifest = Omit<PaperclipPluginManifestV1, "jobs"> & {
-  jobs?: Array<PluginJobDeclaration & { scope?: "company" }>;
-};
 
-const manifest: CompanyScopedManifest = {
+const manifest: PaperclipPluginManifestV1 = {
   id: PLUGIN_ID,
   apiVersion: 1,
   version: PLUGIN_VERSION,

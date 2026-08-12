@@ -128,8 +128,8 @@ describe("honcho tools", () => {
     expect(representationRequests).toHaveLength(2);
     expect(representationRequests[0]?.body).toMatchObject({
       session_id: "PAP-1",
-      target: "PAP-1",
     });
+    expect(representationRequests[0]?.body).not.toHaveProperty("target");
     expect(representationRequests[1]?.body).not.toHaveProperty("session_id");
     expect(representationRequests[1]?.body).not.toHaveProperty("target");
   });
@@ -237,10 +237,16 @@ describe("honcho tools", () => {
       runId: "run_1",
     });
 
+    const rawSearchRequests = requestsMatching(requests, "/search");
+    expect(rawSearchRequests).toHaveLength(1);
+    expect(rawSearchRequests[0]?.body).toMatchObject({
+      query: "auth regression",
+      filters: { session_id: "PAP-1" },
+      limit: 5,
+    });
     const representationRequests = requestsMatching(requests, "/representation");
-    expect(representationRequests).toHaveLength(2);
-    expect(representationRequests[0]?.body).not.toHaveProperty("summary_only");
-    expect(representationRequests[1]?.body).toMatchObject({
+    expect(representationRequests).toHaveLength(1);
+    expect(representationRequests[0]?.body).toMatchObject({
       summary_only: true,
     });
   });

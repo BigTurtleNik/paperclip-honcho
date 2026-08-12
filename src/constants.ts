@@ -1,7 +1,7 @@
 import type { PluginLauncherRegistration } from "@paperclipai/plugin-sdk";
 
 export const PLUGIN_ID = "honcho-ai.paperclip-honcho";
-export const PLUGIN_VERSION = "0.1.3-gial.7";
+export const PLUGIN_VERSION = "0.1.3-gial.11-retrievalfix1";
 export const HONCHO_CLOUD_BASE_URL = "https://api.honcho.dev";
 export const STATE_NAMESPACE = "honcho";
 export const DEFAULT_WORKSPACE_PREFIX = "paperclip";

@@ -1,6 +1,5 @@
 import {
   definePlugin,
-  runWorker,
   type ToolRunContext,
   type ToolResult,
 } from "@paperclipai/plugin-sdk";
@@ -25,7 +24,6 @@ import {
   probePromptContext,
   repairMappings,
   replayIssue,
-  searchConclusions,
   searchMemory,
   searchMessages,
   syncIssue,
@@ -132,11 +130,7 @@ const plugin = definePlugin({
     });
 
     ctx.jobs.register(JOB_KEYS.initializeMemory, async (job) => {
-      const companyScopedJob = job as typeof job & { companyId?: unknown; payload?: Record<string, unknown> };
-      const companyId = requireString(
-        companyScopedJob.companyId ?? companyScopedJob.payload?.companyId,
-        "job.companyId",
-      );
+      const companyId = requireString(job.companyId, "job.companyId");
       await initializeMemory(ctx, companyId);
     });
 
@@ -227,6 +221,7 @@ const plugin = definePlugin({
           issueId: issueId ?? undefined,
           scope: issueId ? scope : "workspace",
           limit,
+          targetPeerId: typeof input.targetPeerId === "string" ? input.targetPeerId : undefined,
         });
         const content = results.length > 0
           ? results
@@ -329,7 +324,7 @@ const plugin = definePlugin({
         const input = params as Record<string, unknown>;
         const query = requireString(input.query, "query");
         const issueId = inferIssueId(input, runCtx);
-        const results = await searchConclusions(ctx, runCtx.agentId, runCtx.companyId, {
+        const results = await searchMemory(ctx, runCtx.agentId, runCtx.companyId, {
           query,
           issueId: issueId ?? undefined,
           scope: issueId ? "session" : "workspace",
@@ -417,4 +412,3 @@ const plugin = definePlugin({
 });
 
 export default plugin;
-runWorker(plugin, import.meta.url);
